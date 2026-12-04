@@ -7,6 +7,7 @@
 <style>
   body {text-align: center; font-family: sans serif}
   .hidden {display: none}
+  button {font-size: 150%;border-radius:5px;padding:5px;}
 </style>
 </head>
 <body>
@@ -117,7 +118,7 @@ You may either pick the one presented, or skip.
 <div id="thegame" class="hidden">
 <span id="cand">Candidate</span>:
 <span id="cnum"></span> <span id="cand_of">of</span> <span id="total"></span>
-<h3 id="name">Name</h3>
+<h2 id="name">Name</h2>
 <b id="looks">how looks</b>
 <br/><br/>
 <span id="goodness">Goodness</span>: <span id="gness"></span>
@@ -127,8 +128,8 @@ You may either pick the one presented, or skip.
 </div>
 
 <div id="result" class="hidden">
-<h3><span id="resulth3">Result</span>: <span id="name2"></span>
-(<span id="looks2"></span>)</h3>
+<h2><span id="resulth3">Result</span>: <span id="name2"></span>
+(<span id="looks2"></span>)</h2>
 <span id="restext"></span>
 <br/><br/>
 <button onclick="again()" id="again">Play again!</button>
