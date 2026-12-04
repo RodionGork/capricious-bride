@@ -13,7 +13,7 @@
 <body>
 <script>
 var lang_en = {
-    title: "Capricious Bride Simulator",
+    title: "Capricious Bride&nbsp;Simulator",
     foretext: "You are to play for a Bride. The goal is to pick a bridegroom. They'll be shown one by one, with 'goodness' characteristic as a number. At each step you may either pick the one presented, or skip and browse further.",
     letsgo: "Let's go!",
     tostart: "back to language choice",
@@ -23,9 +23,9 @@ var lang_en = {
     pick: "Pick!",
     skip: "Skip...",
     resulth3: "Result",
-    res_poor: "Your candidate is not even in Top-5!",
-    res_best: "Your candidate is the best! Congratulations!",
-    res_good1: "You've picked candidate #",
+    res_poor: "Wrong! This guy is not even in Top-5!",
+    res_best: "This fellow is truly the best! Congratulations!",
+    res_good1: "Not bad. This boy is #",
     res_good2: " among all of them",
     again: "Play again!",
     names: ["Alex", "Anselm", "Almanzo", "Bobby", "Brendon", "Clowne", "Clive",
@@ -45,10 +45,10 @@ var lang_en = {
         "fine-mannered", "rainbow tie", "golden earrings", "gold teeth",
         "has villa", "expensive car", "miser", "unkempt", "wild musician",
         "bald and shining", "blinking", "corteous", "isochronic", "foreigner",
-        "strong accent", "proud and selfish", "asympatic"],
+        "strong accent", "proud and selfish", "cringe", "altruist"],
 };
 var lang_en2 = {
-    title: "Secretary Hiring Simulator",
+    title: "Secretary Hiring&nbsp;Simulator",
     foretext: "You are to play for a Boss who wants to hire a secretary. Candidates are shown one by one, with 'goodness' characteristic as a number. At each step you may either pick the one presented, or skip and browse further.",
     letsgo: "Let me try!",
     tostart: "back to language choice",
@@ -84,10 +84,10 @@ var lang_en2 = {
         "twice divorced", "loves luxury", "chocolate addict", "unkempt",
         "sings loudly", "shaved and treacherous", "extreme nails",
         "reads her own poetry", "anisotropic", "greedy and nervous",
-        "strong accent", "proud and selfish", "asympatic"],
+        "strong accent", "proud and selfish", "queer", "exultative"],
 };
 var lang_ru = {
-    title: "Игра \"Капризная Невеста\"",
+    title: "Игра&nbsp;\"Капризная Невеста\"",
     foretext: "Вы играете за Невесту. Цель - выбрать наилучшего жениха. Они будут появляться по очереди с указанием 'хорошести' в виде числа. На каждом ходу можно либо выбрать представленного жениха, либо пропустить и выбирать дальше.",
     letsgo: "Погнали!",
     tostart: "вернуться к выбору языка",
@@ -127,7 +127,7 @@ var lang_ru = {
     ],
 };
 var lang_ru2 = {
-    title: "Игра \"Поиски Секретарши\"",
+    title: "Игра&nbsp;\"Поиски Секретарши\"",
     foretext: "Вы играете за Босса, желающего нанять самую чудесную секретаршу. Они будут появляться по очереди с указанием 'чудесности' в виде числа. На каждом ходу можно либо выбрать представленную барышню, либо пропустить и выбирать дальше.",
     letsgo: "Попробуем!",
     tostart: "вернуться к выбору языка",
@@ -207,6 +207,7 @@ You may either pick the one presented, or skip.
 <span id="goodness">Goodness</span>: <span id="gness"></span>
 <br/><br/>
 <button onclick="pick()" id="pick">Pick!</button>
+<br/><br/>
 <button onclick="skip()" id="skip">Skip...</button>
 </div>
 
@@ -225,7 +226,7 @@ function chlang(code) {
     for (let [id, text] of Object.entries(lang)) {
         let elem = document.getElementById(id);
         if (elem)
-            elem.innerText = text;
+            elem.innerHTML = text;
     }
     document.getElementById("foreword").classList.remove("hidden");
     document.getElementById("langchoice").classList.add("hidden");
