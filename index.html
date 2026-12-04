@@ -248,13 +248,20 @@ function letsgo() {
     cands = [];
     let total = Math.floor(Math.random() * 10 + 27);
     document.getElementById("total").innerText = total;
-    let base = Math.random() * 7 + 2;
+    let base = Math.random() * 5 + 3;
+    let disp = Math.random() + 1;
+    let points = [];
+    while (points.length < total) {
+        let pts = Math.floor(Math.exp(Math.random() * disp + base));
+        if (points.indexOf(pts) == -1)
+            points.push(pts);
+    }
     cur = 0;
     shuffle(lang.names);
     shuffle(lang.properties);
     for (let i = 0; i < total; i++) {
         cands.push({
-            gness: Math.exp(Math.random() + base),
+            gness: points[i],
             name: lang.names[i],
             looks: lang.properties[i],
         });
