@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Capricious Bride Simulator</title>
 <style>
-  body {text-align: center; font-family: sans serif}
+  body {text-align: center; font-family: sans serif;max-width:700px;margin:0px auto}
   .hidden {display: none}
   button {font-size: 150%;border-radius:5px;padding:5px;}
 </style>
@@ -47,6 +47,45 @@ var lang_en = {
         "bald and shining", "blinking", "corteous", "isochronic", "foreigner",
         "strong accent", "proud and selfish", "asympatic"],
 };
+var lang_en2 = {
+    title: "Secretary Hiring Simulator",
+    foretext: "You are to play for a Boss who wants to hire a secretary. Candidates are shown one by one, with 'goodness' characteristic as a number. At each step you may either pick the one presented, or skip and browse further.",
+    letsgo: "Let me try!",
+    tostart: "back to language choice",
+    cand: "Candidate",
+    cand_of: "of",
+    goodness: "Goodness",
+    pick: "Pick!",
+    skip: "Skip...",
+    resulth3: "Result",
+    res_poor: "She is not even in Top-5!",
+    res_best: "She is the best! Congratulations!",
+    res_good1: "You've picked candidate #",
+    res_good2: " among all of them",
+    again: "Play again!",
+    names: ["Anna", "Alma", "Bettie", "Beatrice", "Clara", "Cathleen",
+        "Diana", "Deepika", "Elisabeth", "Elza", "Emmanuelle", "Frieda",
+        "Francesca", "Gina", "Glumdalclitch", "Henrietta", "Hamidah",
+        "Ilze", "Ivonne", "Ioanna", "Jezebel", "Jane", "Josephine",
+        "Kristine", "Karoline", "Lynda", "Laura", "Marie", "Mariam",
+        "Mildred", "Nonna", "Naomi", "Nefertity", "Oprah", "Olga",
+        "Perdita", "Panacea", "Polly", "Quinn", "Qi", "Rosalind", "Ruth",
+        "Stasia", "Sybil", "Trisha", "Tamara", "Uma", "Ursula", "Violet",
+        "Venus", "Wanda", "Winifred", "Wilhelmina", "Xenia", "Ximena",
+        "Yvonne", "Yasmin", "Yolanda", "Yvette", "Zoe", "Zara", "Zelda"],
+    properties: ["looks smart", "stinks strangely", "speaks cleverly",
+        "very polite", "true beauty", "like movie star", "eccentric",
+        "long black hairs", "much piercing", "chubby and smiling", "very subtle",
+        "enormous and gorgeous", "likes brandy", "wrinkled", "coffee-lover",
+        "giggles all the way", "long lashes", "impure skin", "boney", "uncanny",
+        "introvert", "un femme raffinee", "large and dangerous", "extravagant",
+        "four-feet wide hat", "fine-mannered", "translucent blouse",
+        "long-chained golden earrings", "gold hair and teeth",
+        "twice divorced", "loves luxury", "chocolate addict", "unkempt",
+        "sings loudly", "shaved and treacherous", "extreme nails",
+        "reads her own poetry", "anisotropic", "greedy and nervous",
+        "strong accent", "proud and selfish", "asympatic"],
+};
 var lang_ru = {
     title: "Игра \"Капризная Невеста\"",
     foretext: "Вы играете за Невесту. Цель - выбрать наилучшего жениха. Они будут появляться по очереди с указанием 'хорошести' в виде числа. На каждом ходу можно либо выбрать представленного жениха, либо пропустить и выбирать дальше.",
@@ -65,15 +104,15 @@ var lang_ru = {
     again: "Хочу снова!",
     names: ["Алексей", "Андрей", "Борис", "Брендон", "Василий", "Вениамин",
         "Глеб", "Георгий", "Дмитрий", "Друзь", "Егор", "Евграф", "Евтихий",
-        "Жуан", "Журден", "Зоиль", "Зороастр", "Иванопулос", "Иоаким",
+        "Жуан", "Жюльен", "Зоиль", "Зороастр", "Иванопулос", "Иоаким",
         "Исидор", "Корвин", "Клопидогрел", "Карузо", "Лейб", "Лаэрт",
         "Лукерий", "Мафусаил", "Мефисто", "Мирон", "Нерон", "Наин", "Насон",
-        "Олег", "Орфей", "Орест", "Озимандий", "Павлуша", "Педрос", "Паралипоменон",
+        "Олег", "Орфей", "Орест", "Озимандий", "Павлуша", "Педрос", "Панагиотопулос",
         "Румпельштильцхен", "Робеспьер", "Ричард", "Сергей", "Сосипатр",
         "Станислав", "Торин", "Тоха", "Уфаниил", "Ульве", "Федот", "Фердинанд",
-        "Харитон", "Христофор", "Целестин", "Цермело", "Чудила", "Чеслав",
+        "Харитон", "Христофор", "Целестин", "Цермело", "Чурила", "Чеслав",
         "Швайнштайгер", "Шамиль", "Шариф", "Шота", "Эдуард", "Эдип", "Юрий",
-        "Юлий", "Юнгвальд", "Яков", "Ян"],
+        "Юлий", "Юнгвальд", "Яков", "Ясь"],
     properties: [
         "толстый и красивый", "уныл", "ухмыляется", "трудоголик", "сноб",
         "дорогая тачка", "весь в перстнях", "с серьгами", "мальчик-гей",
@@ -84,13 +123,50 @@ var lang_ru = {
         "шахматист", "азартный", "четырежды женат", "дважды разведен",
         "пятеро детей", "прокуренный", "чумазый", "культуролог", "артист",
         "художник", "фотограф", "порнограф", "пялится на свои ногти",
-        "просто приятный парниша"
+        "просто приятный парниша", "нумеролог и хиромант", "строен и речист",
     ],
 };
-var lang_ru_2 = {
-    names: ["Ann", "Boobsie", "Bettie", "Clara", "Diana", "Eva", "Frieda",
-        "Gina", "Hildur", "Ivonne", "Jezebel", "Kate", "Laura", "Marie",
-        "Nonna"],
+var lang_ru2 = {
+    title: "Игра \"Поиски Секретарши\"",
+    foretext: "Вы играете за Босса, желающего нанять самую чудесную секретаршу. Они будут появляться по очереди с указанием 'чудесности' в виде числа. На каждом ходу можно либо выбрать представленную барышню, либо пропустить и выбирать дальше.",
+    letsgo: "Попробуем!",
+    tostart: "вернуться к выбору языка",
+    cand: "Соискательница",
+    cand_of: "из",
+    goodness: "Чудесность",
+    pick: "Срочно берём!",
+    skip: "Посмотрим ещё...",
+    resulth3: "Результат",
+    res_poor: "Очень плохо! Она не входит даже в Топ-5!",
+    res_best: "Эта действительно лучше всех! Поздравления!",
+    res_good1: "Недурно. Она занимает почетное место #",
+    res_good2: " среди всех...",
+    again: "Хочу снова!",
+    names: ["Аглая", "Алевтина", "Айгюль", "Берутиэль", "Барбара", "Василиса", "Валентина",
+        "Гретта", "Габриелла", "Диана", "Друзилла", "Евпраксия", "Елена", "Евгения",
+        "Жульетта", "Жозефина", "Зоя", "Зореслава", "Иоланта", "Ирина",
+        "Исидора", "Клеопатра", "Ксантиппа", "Карина", "Леонила", "Лера",
+        "Лукреция", "Мария", "Матрёна", "Марианна", "Нинила", "Наина", "Нинель",
+        "Олеся", "Ольга", "Орбита", "Орнелла", "Полина", "Пеппи", "Прозерпина",
+        "Рапунцель", "Рита", "Рогнеда", "Серенада", "Светлана", "Станислава",
+        "Тамара", "Татьяна", "Турмалина", "Ульяна", "Устинья", "Федора", "Фелиция",
+        "Хавронья", "Христина", "Целестина", "Цецилия", "Чулпан", "Чеслава",
+        "Шарлотта", "Шакира", "Шагане", "Шерил", "Эльза", "Эльвира", "Юлия",
+        "Юстина", "Юдифь", "Янина", "Ярослава"],
+    properties: [
+        "пончик", "унылая", "непоседа", "всё время говорит о детях", "сноб 80 уровня",
+        "хвастается машиной", "вся в золоте", "с африканскими косичками",
+        "огромные накачанные губы", "колобок", "позирует и рисуется",
+        "фитоняша", "орлиный нос", "пирсинг на языке, мешает говорить",
+        "наивная и доверчивая", "деревенская девица", "болтунья", "тяжелоатлетка",
+        "шатается на каблуках", "мощные формы", "тревожный сурок", "фифа и кокетка",
+        "виолончелистка", "хорошо готовит", "красиво одевается", "красиво говорит",
+        "знает в совершенстве английский и иврит", "моргает глазами",
+        "тренер по плаванью", "занимается тэквондо", "дважды разведена",
+        "усиленно строит глазки", "погружена в эзотерику", "очень смуглая", "культуристка",
+        "участвует в самодеятельности", "художник", "фотограф", "ии-энтузиаст",
+        "самые нелепые штаны", "простая приятная девочка", "гадалка на таро",
+    ],
 };
 var lang;
 </script>
@@ -98,10 +174,17 @@ var lang;
 <h1 id="title">Capricious Bride Simulator</h1>
 
 <div id="langchoice">
-Choose the language / Выберите язык
+Choose the game and language / Выберите игру и язык
 <br/><br/>
+<h3>Capricious Bride / Капризная Невеста</h3>
 <button onclick="chlang('en')">English</button>
+&nbsp;
 <button onclick="chlang('ru')">Русский</button>
+<br/><br/>
+<h3>Hiring a Secretary / Поиски Секретарши</h3>
+<button onclick="chlang('en2')">English</button>
+&nbsp;
+<button onclick="chlang('ru2')">Русский</button>
 </div>
 
 <div id="foreword" class="hidden">
