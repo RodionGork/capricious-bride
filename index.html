@@ -222,7 +222,6 @@ You may either pick the one presented, or skip.
 <script>
 function chlang(code) {
     lang = window['lang_' + code];
-    document.title = lang.title;
     for (let [id, text] of Object.entries(lang)) {
         let elem = document.getElementById(id);
         if (elem)
@@ -230,6 +229,7 @@ function chlang(code) {
     }
     document.getElementById("foreword").classList.remove("hidden");
     document.getElementById("langchoice").classList.add("hidden");
+    document.title = document.getElementById("title").innerText;
 }
 
 var cands;
