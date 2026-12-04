@@ -1,0 +1,230 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Capricious Bride Simulator</title>
+<style>
+  body {text-align: center}
+  .hidden {display: none}
+</style>
+</head>
+<body>
+<script>
+var lang_en = {
+    title: "Capricious Bride Simulator",
+    foretext: "You are to play for a Bride. The goal is to pick a bridegroom. They'll be shown one by one, with 'goodness' characteristic as a number. At each step you may either pick the one presented, or skip and browse further.",
+    letsgo: "Let's go!",
+    tostart: "back to language choice",
+    cand: "Candidate",
+    cand_of: "of",
+    goodness: "Goodness",
+    pick: "Pick!",
+    skip: "Skip...",
+    resulth3: "Result",
+    res_poor: "Your candidate is not even in Top-5!",
+    res_best: "Your candidate is the best! Congratulations!",
+    res_good1: "You've picked candidate #",
+    res_good2: " among all of them",
+    again: "Play again!",
+    names: ["Alex", "Anselm", "Almanzo", "Bobby", "Brendon", "Clowne", "Clive",
+        "Caesar", "Dennis", "Durham", "Eneus", "Everett", "Fred", "Flint", "Glover",
+        "Gluehead", "Gimli", "Hart", "Howard", "Ikabod", "Isaac", "Isdior", "Jeremy",
+        "Kevin", "Kaleb", "Lyndon", "Laerth", "Moho", "Metzer", "Nevil",
+        "Norman", "Orwell", "Obadiah", "Prior", "Pest", "Paul", "Peter",
+        "Quincy", "Quentin", "Roger", "Reynols", "Stephen", "Soberett",
+        "Terry", "Tornton", "Uriah", "Uziel", "Vercingetorix", "Vijay",
+        "William", "Walter", "Xavier", "Xerxes", "Yves", "Yasser",
+        "Zebulon", "Zachary"],
+    properties: ["looks smart", "stinks strangely", "speaks cleverly",
+        "very polite", "true macho", "like movie star", "bit too rude",
+        "bubbling", "drooling", "fat man", "thin guy", "fat lip", "beerman",
+        "giggles all the way", "long beard", "distorted", "itchy", "uncanny",
+        "slowpoke", "gay and pretty boy", "cowboy", "drunkard", "old spice",
+        "fine-mannered", "rainbow tie", "golden earrings", "gold teeth",
+        "has villa", "expensive car", "miser", "unkempt", "wild musician",
+        "bald and shining", "blinking", "corteous", "isochronic", "foreigner",
+        "strong accent", "proud and selfish", "asympatic"],
+};
+var lang_ru = {
+    title: "Игра \"Капризная Невеста\"",
+    foretext: "Вы играете за Невесту. Цель - выбрать наилучшего жениха. Они будут появляться по очереди с указанием 'хорошести' в виде числа. На каждом ходу можно либо выбрать представленного жениха, либо пропустить и выбирать дальше.",
+    letsgo: "Погнали!",
+    tostart: "вернуться к выбору языка",
+    cand: "Кандидат",
+    cand_of: "из",
+    goodness: "Хорошесть",
+    pick: "Хватай!",
+    skip: "Дальше...",
+    resulth3: "Результат",
+    res_poor: "Очень плохо! Он не входит даже в Топ-5!",
+    res_best: "Этот действительно лучший из всех! Поздравления!",
+    res_good1: "Неплохо. Этот кандидат #",
+    res_good2: " среди всех...",
+    again: "Хочу снова!",
+    names: ["Алексей", "Андрей", "Борис", "Брендон", "Василий", "Вениамин",
+        "Глеб", "Георгий", "Дмитрий", "Друзь", "Егор", "Евграф", "Евтихий",
+        "Жуан", "Журден", "Зоиль", "Зороастр", "Иванопулос", "Иоаким",
+        "Исидор", "Корвин", "Клопидогрел", "Карузо", "Лейб", "Лаэрт",
+        "Лукерий", "Мафусаил", "Мефисто", "Мирон", "Нерон", "Наин", "Насон",
+        "Олег", "Орфей", "Орест", "Озимандий", "Павлуша", "Педрос", "Паралипоменон",
+        "Румпельштильцхен", "Робеспьер", "Ричард", "Сергей", "Сосипатр",
+        "Станислав", "Торин", "Тоха", "Уфаниил", "Ульве", "Федот", "Фердинанд",
+        "Харитон", "Христофор", "Целестин", "Цермело", "Чудила", "Чеслав",
+        "Швайнштайгер", "Шамиль", "Шариф", "Шота", "Эдуард", "Эдип", "Юрий",
+        "Юлий", "Юнгвальд", "Яков", "Ян"],
+    properties: [
+        "толстый и красивый", "уныл", "ухмыляется", "трудоголик", "сноб",
+        "дорогая тачка", "весь в перстнях", "с серьгами", "мальчик-гей",
+        "жиртрест", "озонирует", "сисястый", "губошлёп", "сатанист",
+        "доверчивый", "застенчивый", "болтун", "пузан, подпрыгивает в дверях",
+        "алконавт", "мачо", "озабоченный", "нервный и всклокоченный",
+        "музыкант", "программист", "учитель", "белобрысый", "лысоват",
+        "шахматист", "азартный", "четырежды женат", "дважды разведен",
+        "пятеро детей", "прокуренный", "чумазый", "культуролог", "артист",
+        "художник", "фотограф", "порнограф", "пялится на свои ногти",
+        "просто приятный парниша"
+    ],
+};
+var lang_ru_2 = {
+    names: ["Ann", "Boobsie", "Bettie", "Clara", "Diana", "Eva", "Frieda",
+        "Gina", "Hildur", "Ivonne", "Jezebel", "Kate", "Laura", "Marie",
+        "Nonna"],
+};
+var lang;
+</script>
+
+<h1 id="title">Capricious Bride Simulator</h1>
+
+<div id="langchoice">
+Choose the language / Выберите язык
+<br/><br/>
+<button onclick="chlang('en')">English</button>
+<button onclick="chlang('ru')">Русский</button>
+</div>
+
+<div id="foreword" class="hidden">
+<div id="foretext">You are to play for a Bride. The goal is to pick a bridegroom.
+They'll be shown one by one, with "goodness" characteristic as a number.
+You may either pick the one presented, or skip.
+</div>
+<br/><br/>
+<button onclick="letsgo()" id="letsgo">Let's go!</button>
+<br/><br/>
+<button onclick="tostart()" id="tostart">return to game select</button>
+</div>
+
+<div id="thegame" class="hidden">
+<span id="cand">Candidate</span>:
+<span id="cnum"></span> <span id="cand_of">of</span> <span id="total"></span>
+<h3 id="name">Name</h3>
+<b id="looks">how looks</b>
+<br/><br/>
+<span id="goodness">Goodness</span>: <span id="gness"></span>
+<br/><br/>
+<button onclick="pick()" id="pick">Pick!</button>
+<button onclick="skip()" id="skip">Skip...</button>
+</div>
+
+<div id="result" class="hidden">
+<h3><span id="resulth3">Result</span>: <span id="name2"></span>
+(<span id="looks2"></span>)</h3>
+<span id="restext"></span>
+<br/><br/>
+<button onclick="again()" id="again">Play again!</button>
+</div>
+
+<script>
+function chlang(code) {
+    lang = window['lang_' + code];
+    document.title = lang.title;
+    for (let [id, text] of Object.entries(lang)) {
+        let elem = document.getElementById(id);
+        if (elem)
+            elem.innerText = text;
+    }
+    document.getElementById("foreword").classList.remove("hidden");
+    document.getElementById("langchoice").classList.add("hidden");
+}
+
+var cands;
+var cur;
+
+function shuffle(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        let j = Math.floor(Math.random() * arr.length);
+        let t = arr[i];
+        arr[i] = arr[j];
+        arr[j] = t;
+    }
+}
+
+function letsgo() {
+    cands = [];
+    let total = Math.floor(Math.random() * 10 + 27);
+    document.getElementById("total").innerText = total;
+    let base = Math.random() * 7 + 2;
+    cur = 0;
+    shuffle(lang.names);
+    shuffle(lang.properties);
+    for (let i = 0; i < total; i++) {
+        cands.push({
+            gness: Math.exp(Math.random() + base),
+            name: lang.names[i],
+            looks: lang.properties[i],
+        });
+    }
+    viewNext();
+    document.getElementById("foreword").classList.add("hidden");
+    document.getElementById("thegame").classList.remove("hidden");
+    document.getElementById("skip").disabled = false;
+}
+
+function tostart() {
+    document.getElementById("langchoice").classList.remove("hidden");
+    document.getElementById("foreword").classList.add("hidden");
+}
+
+function viewNext() {
+    let cand = cands[cur++];
+    document.getElementById("gness").innerText = (''+cand.gness).substring(0, 7);
+    document.getElementById("cnum").innerText = cur;
+    document.getElementById("name").innerText = cand.name;
+    document.getElementById("looks").innerText = cand.looks;
+    if (cur == cands.length) {
+        document.getElementById("skip").disabled = true;
+    }
+}
+
+function skip() {
+    viewNext();
+}
+
+function pick() {
+    let chosen = cur-1;
+    document.getElementById("name2").innerText = cands[chosen].name;
+    document.getElementById("looks2").innerText = cands[chosen].looks;
+    let better = 0;
+    for (let i = 0; i < cands.length; i++) {
+        if (cands[i].gness > cands[chosen].gness)
+            better++;
+    }
+    let text = lang["res_poor"];
+    if (better < 5) {
+        if (better == 0) {
+            text = lang["res_best"];
+        } else {
+            text = lang["res_good1"] + (better+1) + lang["res_good2"];
+        }
+    }
+    document.getElementById("restext").innerText = text;
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("thegame").classList.add("hidden");
+}
+
+function again() {
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("foreword").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
